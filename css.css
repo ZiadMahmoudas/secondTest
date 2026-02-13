@@ -1,0 +1,1403 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    overflow-x: hidden;
+}
+:root {
+    --main-color: #dbad2b;
+    --text-dark: #333;
+    --bg-light: #fff;
+    --ticker-bg: #dbad2b; /* خلفية الشريط الذهبي */
+    --gradient-gold: linear-gradient(135deg, #DBAD2B 0%, #F5D876 100%);
+}
+
+body {
+    font-family: 'Tajawal', sans-serif; /* يفضل استخدام خط عربي */
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+}
+
+/* :::::: 1. شريط العملات المتحرك (Infinite Ticker) :::::: */
+.ticker-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--ticker-bg);
+    color: #fff; /* النص أبيض ليظهر على الذهبي */
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.ticker-track {
+    display: flex;
+    gap: 30px;
+    width: max-content;
+    /* الحركة اللانهائية */
+    animation: scroll-ticker 25s linear infinite; 
+}
+
+/* التأكد من استمرار الحركة عند الوقوف أو إلغائها حسب الرغبة */
+.ticker-track:hover {
+    animation-play-state: paused;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.15); /* خلفية شفافة خفيفة للitem */
+    padding: 5px 15px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.ticker-item img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-left: 8px;
+    object-fit: cover;
+}
+
+.ticker-item .currency {
+    font-weight: bold;
+    margin-left: 10px;
+    color: #000;
+}
+
+.price-box {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #000;
+}
+
+.price-box .val {
+    font-weight: bold;
+    margin: 0 4px;
+}
+
+.price-box .sep {
+    width: 1px;
+    height: 12px;
+    background: rgba(0,0,0,0.3);
+    margin: 0 8px;
+}
+
+@keyframes scroll-ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50%); } /* يتم الضبط حسب اتجاه اللغة */
+    /* ملاحظة: في الـ RTL (عربي)، قد تحتاج لضبط الاتجاه إلى -50% أو 50% حسب التكرار */
+}
+
+/* :::::: 2. نافبار الديسك توب (Desktop) :::::: */
+.navbar-brand img {
+    max-height: 50px;
+}
+
+.large_screen_nav {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.large_screen_nav .nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 600;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* تأثير الـ Hover والـ Active باللون الذهبي */
+.large_screen_nav .nav-link:hover,
+.large_screen_nav .nav-link.active {
+    color: var(--main-color) !important;
+}
+
+/* خط بسيط تحت الرابط عند التمرير */
+.large_screen_nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    right: 0; /* للعربي */
+    background-color: var(--main-color);
+    transition: width 0.3s;
+}
+
+.large_screen_nav .nav-link:hover::after,
+.large_screen_nav .nav-link.active::after {
+    width: 100%;
+}
+
+/* :::::: 3. تصميم الموبايل والقائمة الجانبية (Mobile) :::::: */
+.mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.mobile-header .logo img {
+    height: 40px;
+}
+
+/* --- زر القائمة المتحرك (Hamburger Animation) --- */
+.menu-toggle {
+    width: 30px;
+    height: 25px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1001; /* فوق القائمة */
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* حركة مرنة احترافية */
+}
+
+/* التحويل إلى شكل X */
+.menu-toggle.open span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px); /* تدوير الخط الأول */
+    background-color: var(--main-color); /* تلوين بالأصفر */
+}
+
+.menu-toggle.open span:nth-child(2) {
+    opacity: 0; /* إخفاء الخط الأوسط */
+    transform: translateX(-20px); /* سحبه للخارج */
+}
+
+.menu-toggle.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -8px); /* تدوير الخط الثالث */
+    background-color: var(--main-color);
+}
+
+/* --- القائمة الجانبية (Sidebar) --- */
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    right: -280px; /* مخفية خارج الشاشة يميناً */
+    width: 280px;
+    height: 100vh;
+    background: #fff;
+    z-index: 1000;
+    transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0); /* سحبة ناعمة */
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-sidebar.active {
+    right: 0; /* إظهار القائمة */
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* روابط القائمة الجانبية */
+.mobile-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-links li a {
+    display: block;
+    padding: 15px 20px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid #f5f5f5;
+    transition: 0.3s;
+}
+
+.mobile-links li a:hover,
+.mobile-links li a.active {
+    background-color: #fff8e1; /* خلفية فاتحة جداً عند الهوفر */
+    color: var(--main-color);
+    padding-right: 25px; /* حركة بسيطة للنص */
+}
+
+.close-sidebar-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+
+
+/* إعدادات الخط والألوان العامة */
+:root {
+    --main-gold: #FFD700; /* اللون الذهبي للأيقونات */
+    --card-bg: #FFFDF5;   /* لون خلفية الكروت (كريمي فاتح جداً) */
+    --text-color: #333;
+    --hover-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.hero {
+    padding: 60px 0;
+    text-align: center;
+    direction: rtl; /* لضمان الترتيب الصحيح */
+    background-color: #fff; /* خلفية الصفحة بيضاء */
+}
+
+/* 1. تصميم الشارة العلوية (موثوقة ومرخصة) */
+/* 1. تصميم الشارة العلوية (الحاوية) */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    /* position: relative;  موجودة مسبقاً */
+    position: relative;
+    gap: 8px;
+    background: linear-gradient(135deg, #dbad2b, #f3cf55);
+    padding: 8px 25px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(219, 173, 43, 0.3);
+    /* إضافة هامة: قص أي شيء يخرج عن حدود الشارة */
+    overflow: hidden;
+    z-index: 1; /* لضمان ترتيب الطبقات */
+}
+
+.hero-badge span {
+    color: #000;
+    font-weight: bold;
+    font-size: 0.9rem;
+    position: relative; /* لضمان ظهور النص فوق الوهج */
+    z-index: 2;
+}
+
+.hero-badge i {
+    color: #1da1f2;
+    position: relative; /* لضمان ظهور الأيقونة فوق الوهج */
+    z-index: 2;
+}
+
+/* 2. تصميم الوهج الدوار (التعديل الجذري هنا) */
+.badge-glow {
+    position: absolute;
+    /* نجعله في المنتصف تماماً */
+    top: 50%;
+    left: 50%;
+    /* نجعله أكبر من الشارة بكثير ليغطي المساحة أثناء الدوران */
+    width: 200%;
+    height: 500%; /* ارتفاع كبير لضمان تغطية الزوايا أثناء الدوران */
+    /* تحريك نقطة الارتكاز للمنتصف */
+    transform: translate(-50%, -50%);
+    
+    /* استخدام التدرج المخروطي (Conic Gradient) لعمل تأثير الدوران */
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg,         /* بداية شفافة */
+        rgba(255, 255, 255, 0.7) 60deg, /* شعاع الضوء الأبيض */
+        transparent 120deg        /* نهاية شفافة */
+    );
+    
+    /* دمج الضوء مع الخلفية الذهبية ليبدو طبيعياً */
+    mix-blend-mode: overlay; 
+    
+    /* تطبيق الأنيميشن */
+    animation: glowRotate 4s linear infinite;
+    z-index: 1; /* خلف النص والأيقونة */
+    pointer-events: none; /* لضمان عدم تأثيره على التفاعل مع الشارة */
+}
+
+/* 3. حركة الدوران */
+@keyframes glowRotate {
+    from {
+        /* الدوران يبدأ من 0 مع الحفاظ على التمركز */
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        /* الدوران ينتهي عند 360 درجة */
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+/* 2. العناوين */
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 50px;
+}
+
+/* 3. شبكة الخدمات */
+.services-hero-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 أعمدة بجانب بعض */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 4. تصميم الكارت الواحد */
+.service-hero-card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-decoration: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+/* تأثير عند الوقوف بالماوس */
+.service-hero-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: #eee;
+}
+
+/* 5. مربع الأيقونة الذهبي */
+.service-hero-icon {
+    width: 70px;
+    height: 70px;
+    background-color: var(--main-gold);
+    border-radius: 18px; /* زوايا ناعمة للمربع */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 32px;
+    color: #000; /* لون الأيقونة أسود */
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+/* عنوان الخدمة داخل الكارت */
+.service-hero-card h3 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #000;
+    margin: 0;
+}
+
+/* إخفاء العناصر الزائدة لتبسيط التصميم مثل الصورة */
+.service-hero-bg, 
+.service-glow, 
+.service-cta-btn {
+    display: none;
+}
+
+/* جعل التصميم متجاوب للموبايل */
+@media (max-width: 992px) {
+    .services-hero-grid {
+        grid-template-columns: repeat(2, 1fr); /* عمودين في التابلت */
+    }
+}
+
+@media (max-width: 576px) {
+    .services-hero-grid {
+        grid-template-columns: 1fr; /* عمود واحد في الموبايل */
+    }
+    .hero-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* :::::: إعدادات عامة :::::: */
+:root {
+    --main-color: #dbad2b; /* اللون الذهبي */
+    --nav-height: 70px;    /* ارتفاع النافبار */
+}
+
+/* إضافة مسافة أسفل الصفحة في الموبايل حتى لا يغطي النافبار الفوتر */
+@media (max-width: 991px) {
+    body {
+        padding-bottom: var(--nav-height);
+    }
+}
+
+/* :::::: 1. تنسيق النافبار السفلي (Mobile Bottom Nav) :::::: */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background-color: #fff;
+    display: flex;
+    justify-content: space-around; /* توزيع متساوي */
+    align-items: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1); /* ظل علوي ناعم */
+    z-index: 9999;
+    padding: 5px 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.mobile-bottom-nav .nav-item {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #888; /* لون العناصر غير النشطة */
+    font-size: 11px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    width: 25%; /* تقسيم المساحة */
+    position: relative;
+}
+
+.mobile-bottom-nav .nav-item .icon-box img {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+    transition: transform 0.3s ease;
+}
+
+/* --- حالة العنصر النشط (Active) --- */
+.mobile-bottom-nav .nav-item.active {
+    color: var(--main-color);
+}
+
+.mobile-bottom-nav .nav-item.active .icon-box img {
+    transform: translateY(-5px); /* حركة الأيقونة للأعلى */
+}
+
+
+/* :::::: 2. زر الواتساب العائم (Birth Animation) :::::: */
+.whatsapp-floating-btn {
+    position: fixed;
+    bottom: 11px; /* فوق النافبار بمسافة بسيطة */
+    z-index: 10000;
+    transform-origin: bottom center; /* نقطة الانبثاق من الأسفل */
+}
+
+.whatsapp-floating-btn a {
+    text-decoration: none;
+}
+
+.wa-content {
+    color: green;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.wa-content img {
+    width: 60px;
+    height: auto;
+}
+
+.wa-content span {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* :::::: 3. تنسيق الفوتر البسيط :::::: */
+.footer-new {
+    background-color: #1a1a1a; /* خلفية داكنة */
+    padding: 30px 0 10px; /* تقليل البادينج السفلي لوجود النافبار */
+    color: #fff;
+}
+
+.footer-links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links-list li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links-list li a:hover {
+    color: var(--main-color);
+}
+
+.copyright {
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+    margin-top: 10px;
+    direction: ltr; /* للنص الإنجليزي */
+}
+
+/* :::::: قسم المميزات (Why Us) :::::: */
+
+.features-section {
+    padding: 80px 0;
+    background-color: #fff; /* خلفية بيضاء للقسم */
+    text-align: center;
+    direction: rtl;
+}
+
+/* 1. تنسيق رأس القسم */
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-label {
+    display: inline-block;
+    background-color: #fff9e6; /* خلفية صفراء فاتحة جداً للعنوان الصغير */
+    color: #dbad2b; /* لون النص الذهبي */
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #000;
+    margin: 0;
+}
+
+.section-title .gradient-text {
+      background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShine 3s ease infinite;
+}
+
+/* 2. شبكة الكروت */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 أعمدة للشاشات الكبيرة */
+    gap: 25px;
+}
+
+/* 3. تصميم الكارت الواحد */
+.feature-box {
+    background-color: #fff;
+    border: 1px solid #f0f0f0; /* حدود رمادية فاتحة جداً وناعمة */
+    border-radius: 20px; /* زوايا دائرية */
+    padding: 40px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* تأثير عند الوقوف بالماوس */
+.feature-box:hover {
+    border-color: #dbad2b; /* يتحول الإطار للذهبي */
+    transform: translateY(-5px); /* يرتفع قليلاً */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* 4. دائرة الأيقونة */
+.feature-icon {
+    width: 90px;
+    height: 90px;
+    background-color: #fff9e6; /* الخلفية الصفراء الباهتة خلف الأيقونة */
+    border-radius: 50%; /* جعلها دائرة */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.feature-box:hover .feature-icon {
+    transform: scale(1.1); /* تكبير بسيط للأيقونة عند الهوفر */
+}
+
+.feature-icon img {
+    width: 50px; /* حجم الصورة داخل الدائرة */
+    height: auto;
+}
+
+/* 5. النصوص داخل الكارت */
+.feature-box h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.feature-box p {
+    color: #777; /* لون رمادي للنص الفرعي */
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* :::::: التجاوب مع الشاشات (Responsive) :::::: */
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr); /* عمودين في التابلت */
+    }
+}
+
+@media (max-width: 576px) {
+    .features-grid {
+        grid-template-columns: 1fr; /* عمود واحد في الموبايل */
+    }
+    
+    .feature-box {
+        padding: 30px 15px; /* تقليل الحواف في الموبايل */
+    }
+}
+
+/* :::::: تنسيق قسم الخدمات (New Services Section) :::::: */
+
+/* :::::: تنسيق قسم الخدمات (New Services Section) :::::: */
+
+.new-services-section {
+    padding: 80px 0;
+    background-color: #fff;
+    overflow: hidden;
+    direction: rtl;
+}
+
+/* --- الهيدر والعناوين --- */
+.services-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff9e6;
+    color: #dbad2b;
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.title-main { color: #000; }
+.title-highlight { color: #dbad2b; }
+
+/* :::::: إصلاح شكل الكروت لتصبح مربعة وطبيعية :::::: */
+
+/* 1. ضبط الشبكة لتعطي مساحة أوسع للكروت */
+.services-grid {
+    display: grid;
+    /* استخدام minmax يضمن أن الكروت لا تنكمش بشكل سيء */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+    gap: 25px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 2. تعديل الكارت نفسه */
+.service-card {
+    position: relative;
+    background-color: #fff;
+    border-radius: 20px;
+    /* تقليل الـ padding الطولي المبالغ فيه */
+    padding: 35px 20px; 
+    text-align: center;
+    border: 2px solid transparent; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* جعل الكارت يميل ليكون مربعاً */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* توزيع المحتوى بشكل جيد */
+    height: 100%; /* ليأخذوا نفس الطول */
+    min-height: 380px; /* تحديد حد أدنى للارتفاع ليكون متناسباً مع العرض */
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #dbad2b;
+    box-shadow: 0 15px 30px rgba(219, 173, 43, 0.15);
+}
+
+/* 3. تصغير المسافات الداخلية للعناصر */
+
+.service-icon-wrapper {
+    position: relative;
+    width: 90px; /* تصغير قليل للأيقونة لتناسب المربع */
+    height: 90px;
+    margin: 0 auto 20px; /* تقليل المسافة السفلية */
+    z-index: 1;
+}
+
+.icon-circle {
+    width: 100%;
+    height: 100%;
+    background-color: #fff9e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: #dbad2b;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s, color 0.4s;
+}
+
+/* دوران الأيقونة */
+.service-card:hover .icon-circle {
+    transform: rotate(360deg);
+    background-color: #dbad2b;
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(219, 173, 43, 0.1);
+}
+
+.service-title {
+    font-size: 1.3rem; /* تصغير الخط قليلاً ليكون متناسقاً */
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.service-description {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 25px; /* تقليل المسافة */
+    padding: 0 5px;
+    flex-grow: 1; /* جعل الوصف يأخذ المساحة المتبقية ليكون الزر في الأسفل دائماً */
+}
+
+.service-features {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto; /* دفع المميزات للأسفل */
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #fcfcfc;
+    border: 1px solid #f0f0f0;
+    padding: 6px 14px; /* تصغير الحشو */
+    border-radius: 50px;
+    font-size: 0.75rem; /* تصغير الخط */
+    font-weight: bold;
+    color: #555;
+    transition: 0.3s;
+}
+
+.feature-item i {
+    color: #00c853;
+    font-size: 0.9rem;
+}
+
+.service-card:hover .feature-item {
+    background-color: #fff9e6;
+    border-color: #fff9e6;
+    color: #333;
+}
+
+/* :::::: التجاوب :::::: */
+@media (max-width: 991px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 في التابلت */
+    }
+}
+
+@media (max-width: 576px) {
+    .services-grid {
+        grid-template-columns: 1fr; /* 1 في الموبايل */
+    }
+    .service-card {
+        min-height: auto; /* في الموبايل نتركه يأخذ طوله الطبيعي */
+        padding: 30px 20px;
+    }
+}
+
+/* :::::: سكشن خدمة العملاء (Customer Service) :::::: */
+.customer-service-section {
+    padding: 80px 0 40px; /* مسافة من الأعلى والأسفل */
+    background-color: #fcfcfc; /* خلفية الصفحة العامة (فاتحة جداً) */
+    text-align: center;
+    direction: rtl;
+}
+
+.cs-container {
+    max-width: 900px; /* عرض الكارت الأبيض */
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 1. الكارت الأبيض الكبير */
+.cs-glass-card {
+    background-color: #fff;
+    border-radius: 30px; /* زوايا دائرية كبيرة */
+    padding: 60px 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.04); /* ظل ناعم جداً */
+    position: relative;
+    margin-bottom: 50px;
+}
+
+/* 2. أيقونة السماعة الصفراء (في الأعلى) */
+.cs-icon-main {
+    position: absolute;
+    top: -40px; /* تخرج نصفها للأعلى */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background-color: #ffd700; /* اللون الأصفر */
+    border-radius: 20px; /* زوايا ناعمة */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: #000;
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+}
+
+/* 3. النصوص داخل الكارت */
+.cs-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #000;
+    margin-top: 20px; /* مساحة بعد الأيقونة */
+    margin-bottom: 15px;
+}
+
+.cs-desc {
+    color: #777;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 40px; /* مساحة قبل الأزرار */
+}
+
+/* 4. شبكة أزرار الواتساب */
+.cs-numbers-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* 5. تصميم زر الواتساب */
+.cs-number-card {
+    background-color: #e8f5e9; /* خلفية خضراء فاتحة جداً */
+    border: 1px solid #c8e6c9; /* حدود خضراء فاتحة */
+    border-radius: 15px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* توسيط المحتوى */
+    gap: 10px;
+    text-decoration: none !important;
+    color: #2e7d32; /* لون النص الأخضر الغامق */
+    font-weight: bold;
+    font-size: 1.1rem;
+    width: 100%;
+    max-width: 350px; /* عرض الزر */
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.cs-number-card:hover {
+    background-color: #dcedc8;
+    transform: translateY(-3px);
+}
+
+.cs-number-card i {
+    font-size: 1.4rem;
+    color: #25D366; /* لون أيقونة الواتساب */
+}
+
+/* شارة WhatsApp الصغيرة */
+.cs-badge {
+    background-color: #25D366;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+    position: absolute;
+    top: -10px; /* تخرج للأعلى قليلاً */
+    left: 15px; /* أو right حسب الرغبة */
+    text-transform: uppercase;
+}
+
+/* :::::: سكشن البنك المركزي (Last Hero) :::::: */
+.last_hero {
+    text-align: center;
+    padding-bottom: 60px;
+    background-color: #fcfcfc; /* نفس لون الخلفية لاستمرارية التصميم */
+}
+
+.last_hero .data img {
+    width: 350px; /* حجم شعار البنك المركزي */
+    height: auto;
+    margin-bottom: 20px;
+    opacity: 0.8; /* شفافية بسيطة كما في الصورة */
+}
+
+.last_hero .data p {
+    color: #555;
+    font-size: 1rem;
+    font-weight: 500;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* :::::: التجاوب :::::: */
+@media (max-width: 768px) {
+    .cs-glass-card {
+        padding: 50px 20px 30px;
+    }
+    .cs-numbers-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .cs-number-card {
+        width: 100%;
+    }
+}
+
+/* :::::: Modern Converter Style :::::: */
+
+.converter-section {
+    padding: 80px 0;
+    background-color: #f8f9fa; /* خلفية رمادية فاتحة جداً */
+    direction: rtl;
+    font-family: 'Tajawal', sans-serif;
+}
+
+/* --- العناوين --- */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-label {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    line-height: 1.3;
+}
+
+.section-title .gradient-text {
+    background: linear-gradient(135deg, #dbad2b, #f39c12);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- الكارت الرئيسي --- */
+.converter-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 550px;
+    margin: 0 auto;
+    /* ظل فخم وناعم */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+/* خط علوي ملون للكارت */
+.converter-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #dbad2b, #f1c40f);
+}
+
+/* --- الهيدر الداخلي --- */
+.converter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.converter-header h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #34495e;
+    margin: 0;
+}
+
+.live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(46, 204, 113, 0.1);
+    color: #27ae60;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    box-shadow: 0 0 0 rgba(46, 204, 113, 0.4);
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(46, 204, 113, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+/* --- الحقول (Inputs) --- */
+.input-container {
+    background: #f8f9fa;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    margin-bottom: 10px; /* مسافة بسيطة */
+}
+
+/* حالة التركيز (Focus) */
+.input-container.focused {
+    background: #fff;
+    border-color: #dbad2b;
+    box-shadow: 0 5px 20px rgba(219, 173, 43, 0.15);
+}
+
+/* حالة الخطأ (Error) */
+.input-container.error {
+    border-color: #e74c3c;
+    background: #fff5f5;
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+.currency-input {
+    border: none;
+    background: transparent;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2c3e50;
+    width: 100%;
+    outline: none;
+    padding: 5px;
+}
+
+.currency-select {
+    border: none;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #2c3e50;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: 0.2s;
+    font-size: 1rem;
+    min-width: 100px; /* عرض ثابت للقائمة */
+}
+
+.currency-select:hover {
+    background: #fdfdfd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.input-label {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+    font-weight: 600;
+    display: block;
+}
+
+/* رسالة الخطأ النصية */
+.error-msg {
+    color: #e74c3c;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    height: 15px; /* حجز مكان للرسالة */
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.error-msg.visible {
+    opacity: 1;
+}
+
+/* --- زر التبديل --- */
+.swap-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: -10px 0;
+    position: relative;
+    z-index: 5;
+}
+
+.swap-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    color: #dbad2b;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 2px solid #f8f9fa;
+}
+
+.swap-btn:hover {
+    transform: rotate(180deg) scale(1.1);
+    color: #f39c12;
+    box-shadow: 0 8px 20px rgba(219, 173, 43, 0.2);
+}
+
+/* --- النتيجة --- */
+.result-box {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff 100%);
+    border: 1px solid #fcebb6;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.exchange-rate {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.final-result {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #2c3e50;
+}
+
+.currency-symbol {
+    color: #dbad2b;
+    font-size: 1.2rem;
+    margin-right: 5px;
+}
+
+/* --- الفوتر --- */
+.card-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #95a5a6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* إخفاء أسهم الرقم */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; margin: 0; 
+}
+
+/* :::::: أنيميشنات الـ Observer من جميع الاتجاهات :::::: */
+
+/* الكلاس الأساسي للعناصر القابلة للأنيميشن */
+.animate-on-scroll {
+    opacity: 0;
+}
+
+/* أنيميشنات الاتجاهات المختلفة */
+@keyframes slideFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromTopLeft {
+    from {
+        opacity: 0;
+        transform: translate(-60px, -60px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes slideFromTopRight {
+    from {
+        opacity: 0;
+        transform: translate(60px, -60px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes slideFromBottomLeft {
+    from {
+        opacity: 0;
+        transform: translate(-60px, 60px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes slideFromBottomRight {
+    from {
+        opacity: 0;
+        transform: translate(60px, 60px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+/* تطبيق الأنيميشنات عند العنصر النشط */
+.animate-on-scroll.active {
+    animation-duration: 0.8s;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation-fill-mode: forwards;
+}
+
+.animate-on-scroll.active.from-top-left {
+    animation-name: slideFromTopLeft;
+}
+
+.animate-on-scroll.active.from-top-right {
+    animation-name: slideFromTopRight;
+}
+
+.animate-on-scroll.active.from-bottom-left {
+    animation-name: slideFromBottomLeft;
+}
+
+.animate-on-scroll.active.from-bottom-right {
+    animation-name: slideFromBottomRight;
+    animation-delay: 0s;
+}
+
